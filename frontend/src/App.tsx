@@ -28,6 +28,7 @@ import Modal from "./components/ui/Modal";
 import Spinner from "./components/ui/Spinner";
 import ManualBookForm from "./components/ManualBookForm";
 import { useIsAdmin } from "./hooks/useIsAdmin";
+import DemoCredentials from "./components/DemoCredentials";
 
 type Tab = "kirjasto" | "haku" | "selaa";
 // 'tabs' = normaali alapalkki+välilehdet -näkymä, muut ovat sivuvalikosta
@@ -207,8 +208,13 @@ export default function App() {
   return (
     <div className="min-h-dvh bg-forest pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       <SignedOut>
-        <div className="flex min-h-dvh items-center justify-center">
+        {/* Clerkin oma kortti + sen alle demotunnukset: py-8 + gap, koska
+            Clerkin <SignIn /> on kiinteän korkuinen eikä skaalaudu - ilman
+            pystypaddingia kortti ja demolaatikko yhdessä ylittävät pienen
+            puhelinnäytön korkeuden, ja keskitys leikkaisi kortin ylälaidan. */}
+        <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 py-8">
           <SignIn />
+          <DemoCredentials />
         </div>
       </SignedOut>
       <SignedIn>
